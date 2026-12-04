@@ -4,8 +4,8 @@
 ASE 420 Individual Project — Northern Kentucky University
 
 ## Project Links
-- **Public GitHub repository:** https://github.com/Jacob-Robbins3/SyncPlay
-- **README and setup instructions:** https://github.com/Jacob-Robbins3/SyncPlay/blob/main/README.md
+- **Public GitHub repository:** https://github.com/Jacob-Robbins3/SyncPlay-main
+- **README and setup instructions:** https://github.com/Jacob-Robbins3/SyncPlay-main/blob/main/README.md
 - **Code:** https://github.com/Jacob-Robbins3/SyncPlay/tree/main/app
 - **Tests:** https://github.com/Jacob-Robbins3/SyncPlay/tree/main/tests
 - **Documents:** https://github.com/Jacob-Robbins3/SyncPlay/tree/main/docs
@@ -13,7 +13,7 @@ ASE 420 Individual Project — Northern Kentucky University
 - **Individual Project Progress page:** Individual Project Progress Page of Jacob Robbins in ASE420
 - **User Manual:** https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/user_manual.pdf ([Markdown](https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/user_manual.md))
 - **Architecture & Design Doc:** https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/architecture_design.pdf ([Markdown](https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/architecture_design.md))
-- **Project website:** https://jacob-robbins3.github.io/SyncPlay/
+- **Project website:** https://jacob-robbins3.github.io/SyncPlay-main/
 
 ## Why I Built This
 Whenever my friends and I hop on Discord to play something, we end up wasting 30 minutes asking who owns what, who actually has it installed, and what everyone feels like playing. SyncPlay automates that whole process so we can pick a game and start playing right away.
