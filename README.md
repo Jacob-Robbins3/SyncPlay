@@ -25,34 +25,6 @@ Whenever my friends and I hop on Discord to play something, we end up wasting 30
 - **Lobby Voting & Hard Vetoes:** Players can upvote games or use **1 Hard Veto** per lobby. Includes a 30-second host runoff timer and breaks ties using recent 2-week playtime.
 - **Discord & Local Install Helper:** Supports a `/syncplay` Discord webhook trigger and includes a small `desktop_helper/sync_agent.py` script to check local Steam manifest files.
 
-## Folder Structure
-```text
-SyncPlay-main/
-├── app/
-│   ├── auth/            # Steam login/callback & local helper sync route
-│   ├── discord/         # Discord /syncplay slash command webhook
-│   ├── lobbies/         # Lobby creation, invite codes, and shared library view
-│   ├── matchmaker/      # Multi-way set intersection & status badges
-│   ├── services/        # 24-hour Redis/SQLite Steam API cache
-│   ├── voting/          # Upvotes, Hard Veto cap, 30s runoff, and tie-breakers
-│   ├── static/css/      # Basic dark-theme styling
-│   ├── templates/       # Jinja2 HTML pages (base, index, dashboard, lobby)
-│   ├── models.py        # SQLAlchemy database tables
-│   └── __init__.py      # Flask app setup
-├── desktop_helper/
-│   └── sync_agent.py    # Optional script to detect locally installed Steam games
-├── docs/
-│   ├── index.md                 # GitHub Pages website home page
-│   ├── user_manual.md           # User Manual (Marp Markdown)
-│   ├── user_manual.pdf          # User Manual (PDF)
-│   ├── architecture_design.md   # Architecture & Design Doc (Marp Markdown)
-│   ├── architecture_design.pdf  # Architecture & Design Doc (PDF)
-│   └── progress_evidence.md     # Sprint 1 & 2 progress and test notes
-├── tests/               # Pytest unit, integration, regression, and acceptance tests
-├── config.py            # App & API environment settings
-├── requirements.txt     # Python packages
-└── run.py               # Entry point to start Flask
-```
 
 ## How to Run Locally
 1. Clone the repo and create a virtual environment:
