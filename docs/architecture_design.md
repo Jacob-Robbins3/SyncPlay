@@ -1,9 +1,3 @@
----
-marp: true
-size: 4:3
-paginate: true
----
-
 # SyncPlay Architecture & Design
 
 How the app is put together, how data is stored, and how matching works.
