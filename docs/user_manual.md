@@ -1,9 +1,3 @@
----
-marp: true
-size: 4:3
-paginate: true
----
-
 # SyncPlay User Manual
 
 Find a game everyone owns, vote on it, and lock a time to play.
