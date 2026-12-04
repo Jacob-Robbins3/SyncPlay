@@ -16,7 +16,6 @@ def discord_interactions():
     payload = request.get_json(silent=True) or {}
     interaction_type = payload.get('type')
 
-    # Discord PING verification
     if interaction_type == 1:
         return jsonify({'type': 1})
 
