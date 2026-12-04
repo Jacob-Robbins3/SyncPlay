@@ -1,4 +1,4 @@
-SyncPlay
+## SyncPlay
 
 ## Project Links
 - **Public GitHub repository:** https://github.com/Jacob-Robbins3/SyncPlay
