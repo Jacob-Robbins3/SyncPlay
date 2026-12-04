@@ -1,7 +1,4 @@
-# SyncPlay
-
-**By Jacob Robbins (`robbinsj7@nku.edu`)**  
-ASE 420 Individual Project — Northern Kentucky University
+SyncPlay
 
 ## Project Links
 - **Public GitHub repository:** https://github.com/Jacob-Robbins3/SyncPlay
