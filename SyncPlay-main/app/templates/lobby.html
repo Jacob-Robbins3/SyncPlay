@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h2 style="margin: 0;">Lobby Code: {{ lobby.invite_code }}</h2>
+            <p style="color: var(--text-secondary); margin: 0.25rem 0 0;">
+                {{ lobby.members|length }} Player(s) Connected
+                {% if lobby.discord_channel_id %} • Discord Channel #{{ lobby.discord_channel_id }}{% endif %}
+            </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <a href="{{ url_for('lobbies.view_lobby', lobby_id=lobby.id, ready_only=0 if ready_only else 1, tag=tag_filter) }}" class="btn">
+                Ready to Launch Only: {{ 'ON' if ready_only else 'OFF' }}
+            </a>
+            {% if lobby.host_id == current_user.id %}
+            <button type="button" class="btn" style="background: #f59e0b;" onclick="startRunoff({{ lobby.id }})">
+                Start 30s Runoff
+            </button>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if private_members %}
+    <div class="card" style="border-color: #f59e0b; background: rgba(245, 158, 11, 0.1); margin-top: 1rem;">
+        <strong>Privacy Nudge:</strong>
+        {% for pm in private_members %}
+            <span>{{ pm.display_name }}</span>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+        currently has private Steam Game Details (0 visible games). Ask them to set <em>Steam Profile &rarr; Edit Profile &rarr; Privacy Settings &rarr; Game details</em> to <strong>Public</strong>.
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 1rem;">
+        <strong>Participants:</strong>
+        {% for member in lobby.members %}
+            <span class="badge">{{ member.user.display_name }}</span>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <h3 style="margin: 0;">Shared Games ({{ shared_games|length }})</h3>
+        <form method="GET" action="{{ url_for('lobbies.view_lobby', lobby_id=lobby.id) }}" style="display: flex; gap: 0.5rem;">
+            <input type="hidden" name="ready_only" value="{{ 1 if ready_only else 0 }}">
+            <input type="text" name="tag" value="{{ tag_filter }}" placeholder="Filter tag (e.g. co-op, crossplay)"
+                   style="padding: 0.45rem 0.75rem; background: #0f172a; border: 1px solid #334155; color: #fff; border-radius: 4px;">
+            <button type="submit" class="btn">Filter</button>
+        </form>
+    </div>
+
+    {% if shared_games %}
+    <div style="margin-top: 1rem; display: grid; gap: 0.75rem;">
+        {% for game in shared_games %}
+        <div class="card" style="margin-bottom: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <strong>{{ game.game_title }}</strong>
+                <div style="margin-top: 0.35rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                    {% for badge in game.badges %}
+                        <span class="badge">{{ badge }}</span>
+                    {% endfor %}
+                    <span class="badge">Recent Playtime: {{ (game.recent_playtime_minutes / 60)|round(1) }}h</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn" onclick="castVote({{ lobby.id }}, {{ game.game_appid }}, '{{ game.game_title|e }}', 'upvoted')">Upvote</button>
+                <button type="button" class="btn" style="background: #ef4444; color: #fff;" onclick="castVote({{ lobby.id }}, {{ game.game_appid }}, '{{ game.game_title|e }}', 'vetoed')">Hard Veto (1/player)</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="color: var(--text-secondary); margin-top: 1rem;">
+        No games matched the current filter. Try toggling <strong>Ready to Launch Only</strong> off or clearing the tag filter.
+    </p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>Live Consensus & Tie-Breaker Standings</h3>
+    <p style="color: var(--text-secondary); font-size: 0.9rem;">Ties are broken automatically using recent 2-week group playtime. Hard-vetoed games are disqualified.</p>
+    <ul>
+        {% for item in vote_summary %}
+        <li>
+            <strong>{{ item.game_title }}</strong> — {{ item.upvotes }} upvote(s)
+            {% if item.vetoed_by %}
+                <span style="color: #ef4444; font-weight: bold;">[VETOED]</span>
+            {% endif %}
+            <span style="color: var(--text-secondary);">(Recent Playtime: {{ (item.recent_playtime_minutes / 60)|round(1) }}h)</span>
+        </li>
+        {% else %}
+        <li style="color: var(--text-secondary);">No votes cast yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<script>
+const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+async function castVote(lobbyId, appid, title, status) {
+    const res = await fetch('/voting/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+        body: JSON.stringify({ lobby_id: lobbyId, game_appid: appid, game_title: title, status })
+    });
+    const data = await res.json();
+    if (!data.success) {
+        alert(data.error || 'Vote failed');
+        return;
+    }
+    window.location.reload();
+}
+
+async function startRunoff(lobbyId) {
+    const res = await fetch(`/voting/runoff/${lobbyId}`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrfToken }
+    });
+    const data = await res.json();
+    if (data.success) {
+        alert(`30-second runoff timer started!`);
+    }
+}
+</script>
+{% endblock %}
