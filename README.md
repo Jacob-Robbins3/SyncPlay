@@ -6,10 +6,10 @@ ASE 420 Individual Project — Northern Kentucky University
 ## Project Links
 - **Public GitHub repository:** https://github.com/Jacob-Robbins3/SyncPlay-main
 - **README and setup instructions:** https://github.com/Jacob-Robbins3/SyncPlay-main/blob/main/README.md
-- **Code:** https://github.com/Jacob-Robbins3/SyncPlay/tree/main/app
-- **Tests:** https://github.com/Jacob-Robbins3/SyncPlay/tree/main/tests
-- **Documents:** https://github.com/Jacob-Robbins3/SyncPlay/tree/main/docs
-- **Progress evidence:** https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/progress_evidence.md
+- **Code:** https://github.com/Jacob-Robbins3/SyncPlay-main/tree/main/app
+- **Tests:** https://github.com/Jacob-Robbins3/SyncPlay-main/tree/main/tests
+- **Documents:** https://github.com/Jacob-Robbins3/SyncPlay-main/tree/main/docs
+- **Progress evidence:** https://github.com/Jacob-Robbins3/SyncPlay-main/blob/main/docs/progress_evidence.md
 - **Individual Project Progress page:** Individual Project Progress Page of Jacob Robbins in ASE420
 - **User Manual:** https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/user_manual.pdf ([Markdown](https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/user_manual.md))
 - **Architecture & Design Doc:** https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/architecture_design.pdf ([Markdown](https://github.com/Jacob-Robbins3/SyncPlay/blob/main/docs/architecture_design.md))
