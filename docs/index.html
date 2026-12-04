@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncPlay — Steam Library Matchmaker</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        header h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 1.25rem;
+            font-weight: 500;
+        }
+        nav a:hover { color: var(--accent); }
+        .container {
+            max-width: 1050px;
+            margin: 2rem auto;
+            padding: 0 1.25rem;
+        }
+        .hero {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .hero h2 { margin-top: 0; font-size: 2rem; }
+        .hero p { color: var(--muted); max-width: 680px; margin: 0.75rem auto 1.5rem; }
+        .btn-group { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #0f172a;
+            padding: 0.65rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        .btn-outline:hover { background: rgba(56, 189, 248, 0.12); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        .card h3 { margin-top: 0; color: var(--accent); }
+        .card p, .card li { color: var(--muted); }
+        .links-list { list-style: none; padding: 0; margin: 0; }
+        .links-list li {
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .links-list li:last-child { border-bottom: none; }
+        .links-list a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .links-list a:hover { text-decoration: underline; }
+        .demo-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+        .game-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0.85rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-top: 0.75rem;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            color: var(--accent);
+            margin-right: 0.35rem;
+        }
+        .badge.vetoed { color: var(--danger); border-color: var(--danger); }
+        pre {
+            background: #020617;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SyncPlay</h1>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#demo">Interactive Demo</a>
+            <a href="#docs">Docs &amp; Links</a>
+            <a href="#setup">Local Setup</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Stop Arguing Over What Co-Op Game to Play</h2>
+            <p>
+                SyncPlay finds the exact overlap across your friend group's Steam libraries, filters to games
+                everyone already has installed, and lets the lobby vote with 1 Hard Veto per player.
+            </p>
+            <div class="btn-group">
+                <a class="btn" href="https://github.com/Jacob-Robbins3/SyncPlay" target="_blank">View GitHub Repository</a>
+                <a class="btn btn-outline" href="user_manual.pdf" target="_blank">Open User Manual (PDF)</a>
+                <a class="btn btn-outline" href="architecture_design.pdf" target="_blank">Architecture Doc (PDF)</a>
+            </div>
+        </section>
+
+        <section id="features" class="grid">
+            <div class="card">
+                <h3>Steam OpenID &amp; 24h Cache</h3>
+                <p>Sign in with Steam without manual entry. Libraries are cached for 24 hours in Redis/SQLite so large lobbies never hit Steam API rate limits.</p>
+            </div>
+            <div class="card">
+                <h3>Ready to Launch Filter</h3>
+                <p>Enabled by default based on user testing—hides uninstalled titles so your group can launch immediately without waiting on 50 GB downloads.</p>
+            </div>
+            <div class="card">
+                <h3>Hard Vetoes &amp; Tie-Breakers</h3>
+                <p>Each player gets 1 Hard Veto per lobby, hosts can start a 30-second runoff timer, and ties break automatically using recent 2-week playtime.</p>
+            </div>
+        </section>
+
+        <section id="demo" class="demo-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                <div>
+                    <h3 style="margin:0; color:var(--accent);">Interactive Lobby Preview (4/4 Players)</h3>
+                    <p style="margin:0.25rem 0 0; color:var(--muted); font-size:0.9rem;">Try toggling Ready to Launch, upvoting, or using your 1 Hard Veto.</p>
+                </div>
+                <button class="btn btn-outline" id="toggleReadyBtn" onclick="toggleReady()">Ready to Launch Only: ON</button>
+            </div>
+            <div id="gameList"></div>
+        </section>
+
+        <section id="docs" class="card" style="margin-bottom: 2rem;">
+            <h3>Project Deliverables &amp; Links</h3>
+            <ul class="links-list">
+                <li><span>Public GitHub Repository</span><a href="https://github.com/Jacob-Robbins3/SyncPlay" target="_blank">github.com/Jacob-Robbins3/SyncPlay</a></li>
+                <li><span>README &amp; Setup Instructions</span><a href="https://github.com/Jacob-Robbins3/SyncPlay/blob/main/README.md" target="_blank">README.md</a></li>
+                <li><span>Application Source Code</span><a href="https://github.com/Jacob-Robbins3/SyncPlay/tree/main/app" target="_blank">app/</a></li>
+                <li><span>Automated Pytest Suite</span><a href="https://github.com/Jacob-Robbins3/SyncPlay/tree/main/tests" target="_blank">tests/</a></li>
+                <li><span>User Manual (Marp &amp; PDF)</span><span><a href="user_manual.md">user_manual.md</a> | <a href="user_manual.pdf">user_manual.pdf</a></span></li>
+                <li><span>Architecture &amp; Design Doc (Marp &amp; PDF)</span><span><a href="architecture_design.md">architecture_design.md</a> | <a href="architecture_design.pdf">architecture_design.pdf</a></span></li>
+                <li><span>Sprint 1 &amp; 2 Progress Evidence</span><a href="progress_evidence.md">progress_evidence.md</a></li>
+            </ul>
+        </section>
+
+        <section id="setup" class="card">
+            <h3>Run the Flask Web App Locally</h3>
+            <pre>git clone https://github.com/Jacob-Robbins3/SyncPlay.git
+cd SyncPlay
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+flask --app run.py run --debug</pre>
+        </section>
+    </div>
+
+    <footer>
+        Created by Jacob Robbins (robbinsj7@nku.edu) &bull; ASE 420 Individual Project &bull; Northern Kentucky University
+    </footer>
+
+    <script>
+        let readyOnly = true;
+        let usedVeto = false;
+        const games = [
+            { id: 1, title: "Lethal Company", installed: true, recentHours: 14.5, votes: 2, vetoed: false, tags: ["Owned by All", "Ready to Launch"] },
+            { id: 2, title: "Deep Rock Galactic", installed: true, recentHours: 22.0, votes: 2, vetoed: false, tags: ["Owned by All", "Ready to Launch", "Crossplay Capable"] },
+            { id: 3, title: "Helldivers 2", installed: false, recentHours: 6.0, votes: 1, vetoed: false, tags: ["Owned by All", "Download Required"] }
+        ];
+
+        function toggleReady() {
+            readyOnly = !readyOnly;
+            document.getElementById("toggleReadyBtn").textContent = `Ready to Launch Only: ${readyOnly ? "ON" : "OFF"}`;
+            renderGames();
+        }
+
+        function upvote(id) {
+            const g = games.find(x => x.id === id);
+            if (g && !g.vetoed) { g.votes += 1; renderGames(); }
+        }
+
+        function veto(id) {
+            if (usedVeto) { alert("Hard Veto limit reached (1 veto per player)."); return; }
+            const g = games.find(x => x.id === id);
+            if (g) { g.vetoed = true; usedVeto = true; renderGames(); }
+        }
+
+        function renderGames() {
+            const list = document.getElementById("gameList");
+            const visible = games
+                .filter(g => !readyOnly || g.installed)
+                .sort((a, b) => (a.vetoed - b.vetoed) || (b.votes - a.votes) || (b.recentHours - a.recentHours));
+
+            list.innerHTML = visible.map(g => `
+                <div class="game-row">
+                    <div>
+                        <strong>${g.title}</strong> &mdash; <span>${g.votes} vote(s)</span>
+                        ${g.vetoed ? '<span class="badge vetoed">VETOED</span>' : ''}
+                        <div style="margin-top:0.35rem;">
+                            ${g.tags.map(t => `<span class="badge">${t}</span>`).join('')}
+                            <span class="badge">Recent Playtime: ${g.recentHours}h</span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:0.5rem;">
+                        <button class="btn" onclick="upvote(${g.id})" ${g.vetoed ? 'disabled' : ''}>Upvote</button>
+                        <button class="btn" style="background:var(--danger); color:#fff;" onclick="veto(${g.id})" ${g.vetoed ? 'disabled' : ''}>Hard Veto</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        renderGames();
+    </script>
+</body>
+</html>
